@@ -16,6 +16,17 @@ function App() {
   const [error, setError] = useState(null)
   const [weather, setWeather] = useState(null)
 
+  let content
+  if (loading) {
+    content = <p>Loading...</p>
+  } else if (error) {
+    content = <p>Error: {error}</p>
+  } else if (!weather) {
+    content = <p>Search for a city</p>
+  } else {
+    content = <DisplayWeather weather={weather} unit={unit} />
+  }
+
   function handleSubmit() {
     const url = BASE_URL
       + "?zip=" + zipcode + ",us"
@@ -28,9 +39,11 @@ function App() {
   useEffect(() => {
     if (!urlRequest) return
     async function fetchWeather() {
+      setLoading(true)
+      setError(null)
+      setWeather(null)
+
       try {
-        setLoading(true)
-        setError(false)
         const response = await fetch(urlRequest)
         const data = await response.json()
 
@@ -40,6 +53,7 @@ function App() {
         }
 
         setWeather(data)
+
       } catch (error) {
         console.log(error)
       } finally {
@@ -59,8 +73,8 @@ function App() {
         handleSubmit={handleSubmit}
       />
 
-      {error && <h2>Error: {error}</h2>}
-      {weather && <DisplayWeather weather={weather} unit={unit} />}
+      {content}
+
     </div>
   )
 }
