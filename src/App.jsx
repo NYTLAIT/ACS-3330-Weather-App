@@ -1,26 +1,42 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 import Form from './Form'
 
-const API_KEY = System.getenv('VITE_OPENWEATHER_API_KEY')
+const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY
 const BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 
 function App() {
   const [zipcode, setZipcode] = useState('')
   const [unit, setUnit] = useState('imperial')
 
-  const [urlRequest, setUrlRequest] = useState()
+  const [urlRequest, setUrlRequest] = useState(null)
   const [data, setData] = useState(null)
 
   function handleSubmit() {
-    const buildUrl = BASE_URL
+    const url = BASE_URL
       + "?zip=" + zipcode + ",us"
       + "&appid=" + API_KEY
       + "&units=" + unit
 
-    setUrlRequest(fullURL)
+    setUrlRequest(url)
   }
+
+  useEffect(() => {
+    if (!urlRequest) return
+
+    async function fetchWeather() {
+      try {
+        const response = await fetch(urlRequest)
+        const data = await response.json()
+      } catch (error) {
+        console.log(error)
+      } finally {
+        console.log(data)
+      }
+    }
+    fetchWeather()
+  }, [urlRequest])
 
   return (
     <div className="App">
