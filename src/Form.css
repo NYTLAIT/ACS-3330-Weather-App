@@ -1,0 +1,12 @@
+.Form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: fit-content;
+    padding: 16px;
+}
+
+.inputUnits {
+    display: flex;
+    gap: 16px;
+}

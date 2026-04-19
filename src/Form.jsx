@@ -1,3 +1,5 @@
+import './Form.css'
+
 function Form({ zipcode, setZipcode, unit, setUnit, handleSubmit }) {
   return (
     <form className="Form" action={handleSubmit}>
@@ -9,8 +11,7 @@ function Form({ zipcode, setZipcode, unit, setUnit, handleSubmit }) {
           type="text"
           name='zipcode'
           placeholder="Enter zipcode"
-          minLength={5}
-          maxLength={5}
+          pattern="[0-9]{5}"
           value={zipcode}
           onChange={(e) => setZipcode(e.target.value)} />
       </label>
@@ -42,7 +43,7 @@ function Form({ zipcode, setZipcode, unit, setUnit, handleSubmit }) {
 
       <button
         className="inputSubmit"
-        disabled={zipcode.length !== 5}>
+        disabled={!/^\d{5}$/.test(zipcode)}>
         See weather!
       </button>
 
