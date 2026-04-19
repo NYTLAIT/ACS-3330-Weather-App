@@ -24,15 +24,16 @@ function App() {
 
   useEffect(() => {
     if (!urlRequest) return
-
     async function fetchWeather() {
       try {
         const response = await fetch(urlRequest)
-        const data = await response.json()
+        const result = await response.json()
+        console.log(result)
+        setData(result)
       } catch (error) {
         console.log(error)
       } finally {
-        console.log(data)
+        console.log()
       }
     }
     fetchWeather()
@@ -47,6 +48,7 @@ function App() {
         setUnit={setUnit}
         handleSubmit={handleSubmit}
       />
+
     </div>
   )
 }
